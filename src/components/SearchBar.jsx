@@ -1,0 +1,1 @@
+// search the database on the main page and also search the games logged on your profile

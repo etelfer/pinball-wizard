@@ -41,6 +41,7 @@ export const Login = () => {
           <form onSubmit={handleLogin}>
             <div className="form-floating mb-3">
               <input
+                style={{ fontSize: "0.8rem" }}
                 type="email"
                 value={email}
                 onChange={(evt) => setEmail(evt.target.value)}

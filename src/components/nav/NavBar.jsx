@@ -12,10 +12,10 @@ export const NavBar = () => {
                         <Link className="nav-link" to="/">Home</Link>
                     </li>
                     <li className="nav-item">
-                        <Link className="nav-link" to="/newgame">New Game</Link>
+                        <Link className="nav-link" to="/newmachine">Add New High Score</Link>
                     </li>
                     <li className="nav-item">
-                        <Link className="nav-link" to="/profile">My Games</Link>
+                        <Link className="nav-link" to="/profile">My High Scores</Link>
                     </li>
                     
                     {localStorage.getItem("pinball_wizard_player") ? (

@@ -1,0 +1,87 @@
+import { useEffect, useState } from "react"
+import { useNavigate } from "react-router-dom"
+import { getScoresByUserId, deleteScore } from "../services/ScoreService"
+
+export const UserProfile = () => {
+  const [userScores, setUserScores] = useState([])
+  const navigate = useNavigate()
+
+  const localPinballUser = localStorage.getItem("pinball_wizard_player")
+  const pinballUserObject = JSON.parse(localPinballUser)
+
+  useEffect(() => {
+    getScoresByUserId(pinballUserObject.id).then((scoresArray) => {
+      setUserScores(scoresArray)
+    })
+  }, [pinballUserObject.id])
+
+  return (
+    <div className="container mt-5">
+      <div className="row mb-4">
+        <div className="col text-center">
+          <h1 className="display-4 text-white">My High Scores</h1>
+          <p className="text-muted">Welcome back, {pinballUserObject.name}!</p>
+        </div>
+      </div>
+
+      <div className="row">
+        {userScores.map((scoreObj) => {
+          return (
+            <div className="col-sm-6 col-lg-4 mb-4" key={scoreObj.id}>
+              <div className="card h-100 shadow-sm bg-primary">
+                
+                <img
+                  src={scoreObj.machine.image}
+                  alt={scoreObj.machine.name}
+                  className="card-img-top"
+                  style={{ height: "250px", objectFit: "cover" }}
+                />
+
+                <div className="card-body d-flex flex-column">
+                  <h5 className="card-title">{scoreObj.machine.name}</h5>
+                  <p className="card-text text-muted mb-1">
+                     Manufacturer: {scoreObj.machine.manufacturer}
+                  </p>
+                  <small className="text-secondary d-block mb-3">
+                     Year: {scoreObj.machine.year}
+                  </small>
+
+                  <div className="mt-auto border-top pt-3 text-center w-100">
+                    
+                    <h5 className="fw-bold mb-3">
+                        High Score: {parseInt(scoreObj.score).toLocaleString()}
+                    </h5>
+                    <div className="d-flex flex-column gap-2">
+                    <button
+                        className="btn btn-secondary btn-sm w-100 shadow-sm fw-bold"
+                        onClick={() => navigate(`/scores/${scoreObj.id}/edit`)}
+                    >
+                        ENTER NEW HIGH SCORE HERE!
+                    </button>
+
+                                            <button
+                            className="btn btn-dark btn-sm shadow-sm fw-bold d-flex align-items-center justify-content-center gap-2"
+                            onClick={() => {
+                                deleteScore(scoreObj.id).then(() => {
+                                    getScoresByUserId(pinballUserObject.id).then((scoresArray) => {
+                                        setUserScores(scoresArray)
+                                    })
+                                })
+                            }}
+                        >
+                        Delete <i className="fa-duotone fa-solid fa-trash-can"></i>
+                    </button>
+                    </div>
+
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+

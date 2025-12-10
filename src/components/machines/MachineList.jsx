@@ -10,8 +10,8 @@ export const MachineList = () => {
      },[])
 
      return (
-        <div className="machines">
-            <h2>Machines</h2>
+        <div className="machines container mt-3">
+            <h2 className="mb-5">Machines</h2>
             <div className="row">
             {machines.map((machine) => {
                 return <MachineDetails key={machine.id} machine={machine}/>
