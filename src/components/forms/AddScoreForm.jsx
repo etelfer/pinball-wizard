@@ -2,7 +2,8 @@ import { useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { getAllMachines } from "../../services/MachineService";
 import { getAllVersions } from "../../services/versionService";
-import { createScore } from "../../services/ScoreService";
+import { createScore, getScoresByUserId } from "../../services/ScoreService";
+
 
 export const AddScoreForm = () => {
     const [machines, setMachines] = useState([])
@@ -34,15 +35,28 @@ export const AddScoreForm = () => {
         const localPinballUser = localStorage.getItem("pinball_wizard_player")
         const pinballUserObject = JSON.parse(localPinballUser)
 
-        const newlyAddedScore = {
-            userId: pinballUserObject.id,
-            machineId: parseInt(score.machineId),
-            score: parseInt(score.score),
-            versionId: parseInt(score.versionId)
-        }
+        getScoresByUserId(pinballUserObject.id).then((existingScores) => {
+            
+            const duplicateScore = existingScores.find(existing => 
+                existing.machineId === parseInt(score.machineId) && 
+                existing.versionId === parseInt(score.versionId)
+            )
 
-        createScore(newlyAddedScore).then(() => {
-            navigate("/profile")
+            if (duplicateScore) {
+                window.alert("Tilt! You already have a score for this version. Go to your profile to update your high score!")
+                return 
+            }
+            const newlyAddedScore = {
+                userId: pinballUserObject.id,
+                machineId: parseInt(score.machineId),
+                score: parseInt(score.score),
+                versionId: parseInt(score.versionId),
+                datePlayed: new Date().toISOString().split('T')[0] // Auto-timestamp
+            }
+
+            createScore(newlyAddedScore).then(() => {
+                navigate("/profile")
+            })
         })
     }
 
@@ -83,23 +97,46 @@ export const AddScoreForm = () => {
                             />
                             <label htmlFor="score">Score</label>
                         </div>
-                        <div className="form-floating mb-3">
-                            <select
-                                name="versionId"
-                                id="versionId"
-                                value={score?.versionId || ''}
-                                onChange={handleInputChange}
-                                className="form-select"
-                                required
-                            >
-                                <option value="0"></option>
-                                {versions.map(v => (
-                                    <option key={v.id} value={v.id}>{v.name}</option>
-                                ))}
-                            </select>
-                            <label htmlFor="versionId">Version Played</label>
+                        <div className="mb-4">
+                            <label className="form-label text-muted text-uppercase fw-bold d-block mb-3" style={{ fontSize: '0.8rem' }}>
+                                Version Played
+                            </label>
+                            
+                            <div className="d-flex flex-column gap-3">
+                                {versions.map((versionObj) => {
+                                    const isChecked = score.versionId === versionObj.id
+                                    return (
+                                        <div key={versionObj.id} className="form-check">
+                                            <input
+                                                className="form-check-input border-info"
+                                                type="radio"
+                                                name="versionId"
+                                                id={`version-${versionObj.id}`}
+                                                value={versionObj.id}
+                                                onChange={(e) => {
+                                                    const copy = { ...score }
+                                                    copy.versionId = parseInt(e.target.value)
+                                                    setScore(copy)
+                                                }}
+                                                checked={isChecked}
+                                                style={{ 
+                                                    transform: "scale(1.5)", 
+                                                    marginRight: "20px",
+                                                    backgroundColor: isChecked ? "transparent" : "",
+                                                    borderColor: "#0dcaf0" 
+                                                }}
+                                            />
+                                            <label 
+                                                className="form-check-label text-white fs-8" 
+                                                htmlFor={`version-${versionObj.id}`}
+                                            >
+                                                {versionObj.name}
+                                            </label>
+                                        </div>
+                                    )
+                                })}
+                            </div>
                         </div>
-
                         <button 
                             className="btn btn-primary w-100 py-2" 
                             onClick={handleSave}

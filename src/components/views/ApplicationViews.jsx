@@ -3,6 +3,7 @@ import { NavBar } from "../nav/NavBar"
 import { MachineList } from "../machines/MachineList"
 import { AddScoreForm } from "../forms/AddScoreForm"
 import { UserProfile } from "../UserProfile"
+import { EditScoreForm } from "../forms/EditScoreForm"
 
 export const ApplicationViews = () => {
 return (
@@ -13,7 +14,7 @@ return (
           <Route path="/" element={< MachineList />} />
           <Route path="/profile" element={<UserProfile />} />
           <Route path="/newmachine" element={< AddScoreForm />} />
-          <Route path="/scores/:scoreId/edit" element={<h2>Flippin' Awesome! New High Score!</h2>} />
+          <Route path="/scores/:scoreId/edit" element={< EditScoreForm />} />
         </Routes>
       </div>
     </>

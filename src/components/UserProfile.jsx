@@ -45,6 +45,9 @@ export const UserProfile = () => {
                   <small className="text-secondary d-block mb-3">
                      Year: {scoreObj.machine.year}
                   </small>
+                  <p className="card-text text-muted mb-1">
+                     Version: {scoreObj.version.name}
+                  </p>
 
                   <div className="mt-auto border-top pt-3 text-center w-100">
                     

@@ -14,8 +14,22 @@ export const getScoresByUserId = (userId) => {
   )
 }
 
+export const getScoreById = (scoreId) => {
+  return fetch(`http://localhost:8088/scores/${scoreId}`).then((res) => res.json())
+}
+
 export const deleteScore = (scoreId) => {
   return fetch(`http://localhost:8088/scores/${scoreId}`, {
     method: "DELETE",
   })
+}
+
+export const updateScore = (score) => {
+    return fetch(`http://localhost:8088/scores/${score.id}`,{
+    method: "PUT",
+    headers: {
+        "Content-Type": "application/json",
+    },
+    body: JSON.stringify(score),
+    })
 }
