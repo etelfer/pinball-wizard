@@ -14,10 +14,12 @@ export const MachineDetails = ({ machine }) => {
 
         <div className="card-body">
           <h5 className="card-title">{machine.name}</h5>
-          <p className="card-text text-muted">
+          <div className="d-flex flex-column gap-1 mb-3">
+          <p className="card-text text-muted mb-0">
              Manufacturer: {machine.manufacturer}
           </p>
-          <small className="text-secondary">Year: {machine.year}</small>
+          <p className="text-secondary mb-0">Year: {machine.year}</p>
+          </div>
         </div>
       </div>
     </div>
