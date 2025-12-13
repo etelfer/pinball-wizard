@@ -51,7 +51,7 @@ export const AddScoreForm = () => {
                 machineId: parseInt(score.machineId),
                 score: parseInt(score.score),
                 versionId: parseInt(score.versionId),
-                datePlayed: new Date().toISOString().split('T')[0] // Auto-timestamp
+                datePlayed: new Date().toISOString().split('T')[0] 
             }
 
             createScore(newlyAddedScore).then(() => {

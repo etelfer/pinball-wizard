@@ -16,7 +16,7 @@ export const Register = () => {
     }
 
     createUser(newUser).then((createdUser) => {
-      // eslint-disable-next-line no-prototype-builtins
+
       if (createdUser.hasOwnProperty("id")) {
         localStorage.setItem(
           "pinball_wizard_player",
@@ -35,10 +35,10 @@ export const Register = () => {
     e.preventDefault()
     getUserByEmail(user.email).then((response) => {
       if (response.length > 0) {
-        // Duplicate email. No good.
+
         window.alert("Account with that email address already exists")
       } else {
-        // Good email, create user.
+
         registerNewUser()
       }
     })

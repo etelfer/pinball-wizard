@@ -42,7 +42,7 @@ export const EditScoreForm = () => {
     const handleSave = (event) => {
         event.preventDefault()
 
-        // 1. Basic High Score Validation
+
         if (parseInt(score.score) <= originalScore) {
             window.alert("Tilt! You can only update this if you beat your previous high score.")
             return 
@@ -51,14 +51,14 @@ export const EditScoreForm = () => {
         const localPinballUser = localStorage.getItem("pinball_wizard_player")
         const pinballUserObject = JSON.parse(localPinballUser)
 
-        // 2. Fetch ALL scores to check for version conflicts
+
         getScoresByUserId(pinballUserObject.id).then((userScores) => {
             
-            // Check if another score card already exists for this Machine + Version
+
             const duplicate = userScores.find(existing => 
                 existing.machineId === parseInt(score.machineId) && 
                 existing.versionId === parseInt(score.versionId) &&
-                existing.id !== score.id // IMPORTANT: Don't match the card we are currently editing!
+                existing.id !== score.id 
             )
 
             if (duplicate) {
@@ -66,7 +66,7 @@ export const EditScoreForm = () => {
                 return
             }
 
-            // 3. Prepare Object
+
             const editedScore = {
                 id: score.id,
                 userId: pinballUserObject.id,
@@ -76,7 +76,6 @@ export const EditScoreForm = () => {
                 datePlayed: new Date().toISOString().split('T')[0]
             }
 
-            // 4. Save
             updateScore(editedScore).then(() => {
                 navigate("/profile")
             })
