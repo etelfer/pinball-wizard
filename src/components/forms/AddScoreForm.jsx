@@ -4,7 +4,6 @@ import { getAllMachines } from "../../services/MachineService";
 import { getAllVersions } from "../../services/versionService";
 import { createScore, getScoresByUserId } from "../../services/ScoreService";
 
-
 export const AddScoreForm = () => {
     const [machines, setMachines] = useState([])
     const [versions, setVersions] = useState([])
@@ -51,7 +50,7 @@ export const AddScoreForm = () => {
                 machineId: parseInt(score.machineId),
                 score: parseInt(score.score),
                 versionId: parseInt(score.versionId),
-                datePlayed: new Date().toISOString().split('T')[0] 
+                datePlayed: new Date().toISOString().split('T')[0]
             }
 
             createScore(newlyAddedScore).then(() => {
@@ -61,20 +60,29 @@ export const AddScoreForm = () => {
     }
 
     return (
-        <main className="container-fluid vh-100 d-flex justify-content-center align-items-center">
-            <div className="card shadow-lg card bg-secondary" style={{ width: "400px" }}>
-                <div className="card-body p-5">
-                    <h1 className="h3 mb-3 fw-normal text-center">Good Game Pinball Wizard!</h1>
-                    <h2 className="h5 mb-4 text-center text-muted">Log Your New Score</h2>
+        <main className="container-fluid vh-100 d-flex flex-column justify-content-center align-items-center">
+            
+            {/* Main Heading outside the card - Reduced margin for compactness */}
+            <div className="text-center mb-5">
+                <h1 className="h1 mb-1 fw-normal text-white">Good Game Pinball Wizard!</h1>
+            </div>
+            
+            <div className="card shadow-lg bg-secondary" style={{ width: "400px" }}>
+                {/* Reduced padding to p-4 */}
+                <div className="card-body p-4">
+                    
+                    {/* Subtitle inside the card */}
+                    <h2 className="h5 mb-3 text-center text-muted">Log Your New Score</h2>
 
                     <form>
-                        <div className="form-floating mb-3">
+
+                        <div className="form-floating mb-2">
                             <select
                                 name="machineId"
                                 id="machineId"
                                 value={score?.machineId || ''}
                                 onChange={handleInputChange}
-                                className="form-select"
+                                className="form-select form-select-sm"
                                 required
                             >
                                 <option value="0"></option>
@@ -84,29 +92,32 @@ export const AddScoreForm = () => {
                             </select>
                             <label htmlFor="machineId">Pinball Machine</label>
                         </div>
-                        <div className="form-floating mb-3">
+                        
+                        <div className="form-floating mb-2">
                             <input
                                 type="text"
                                 name="score"
                                 id="score"
                                 value={score?.score || ''}
                                 onChange={handleInputChange}
-                                className="form-control"
+                                className="form-control form-control-sm"
                                 placeholder="Score"
                                 required
                             />
                             <label htmlFor="score">Score</label>
                         </div>
-                        <div className="mb-4">
-                            <label className="form-label text-muted text-uppercase fw-bold d-block mb-3" style={{ fontSize: '0.8rem' }}>
+
+                        <div className="mb-3">
+                            <label className="form-label text-muted fw-bold d-block mb-2" style={{ fontSize: '0.75rem' }}>
                                 Version Played
                             </label>
                             
-                            <div className="d-flex flex-column gap-3">
+                            {/* Reduced gap to gap-2 */}
+                            <div className="d-flex flex-column gap-2">
                                 {versions.map((versionObj) => {
                                     const isChecked = score.versionId === versionObj.id
                                     return (
-                                        <div key={versionObj.id} className="form-check">
+                                        <div key={versionObj.id} className="form-check" style={{ minHeight: '1.5rem' }}>
                                             <input
                                                 className="form-check-input border-info"
                                                 type="radio"
@@ -120,15 +131,16 @@ export const AddScoreForm = () => {
                                                 }}
                                                 checked={isChecked}
                                                 style={{ 
-                                                    transform: "scale(1.5)", 
-                                                    marginRight: "20px",
+                                                    transform: "scale(1.2)", // Reduced scale
+                                                    marginRight: "10px", // Reduced margin
                                                     backgroundColor: isChecked ? "transparent" : "",
                                                     borderColor: "#0dcaf0" 
                                                 }}
                                             />
                                             <label 
-                                                className="form-check-label text-white fs-8" 
+                                                className="form-check-label text-white" 
                                                 htmlFor={`version-${versionObj.id}`}
+                                                style={{ fontSize: '0.8rem' }}
                                             >
                                                 {versionObj.name}
                                             </label>

@@ -54,7 +54,6 @@ export const EditScoreForm = () => {
 
         getScoresByUserId(pinballUserObject.id).then((userScores) => {
             
-
             const duplicate = userScores.find(existing => 
                 existing.machineId === parseInt(score.machineId) && 
                 existing.versionId === parseInt(score.versionId) &&
@@ -65,7 +64,6 @@ export const EditScoreForm = () => {
                 window.alert("Tilt! You already have that version of this machine on your profile, please edit that score!")
                 return
             }
-
 
             const editedScore = {
                 id: score.id,
@@ -85,42 +83,51 @@ export const EditScoreForm = () => {
     const currentMachine = machines.find(m => m.id === score.machineId)
 
     return (
-        <main className="container-fluid vh-100 d-flex justify-content-center align-items-center">
-            <div className="card shadow-lg card bg-secondary" style={{ width: "400px" }}>
-                <div className="card-body p-5">
-                    <h1 className="h3 mb-3 fw-normal text-center">Flippin' Awesome!</h1>
-                    <h2 className="h5 mb-4 text-center text-muted">Update Your High Score</h2>
+        <main className="container-fluid vh-100 d-flex flex-column justify-content-center align-items-center">
+            
+            {/* Main Heading outside the card - Reduced margin for compactness */}
+            <div className="text-center mb-5">
+                <h1 className="h1 mb-1 fw-normal text-white">Flippin' Awesome!</h1>
+            </div>
+
+            <div className="card shadow-lg bg-secondary" style={{ width: "400px" }}>
+                {/* Reduced padding from p-5 to p-4 */}
+                <div className="card-body p-4">
+                    
+                    {/* Subtitle inside the card - Reduced margin */}
+                    <h2 className="h5 mb-3 text-center text-muted">Update Your High Score</h2>
 
                     <form>
-                        <div className="form-group mb-3">
-                            <label className="form-label text-muted text-uppercase fw-bold" style={{ fontSize: '0.8rem' }}>Pinball Machine</label>
+                        <div className="form-group mb-2">
+                            <label className="form-label text-muted fw-bold m-0" style={{ fontSize: '0.75rem' }}>Pinball Machine</label>
                             <div className="fs-5 fw-bold text-white">
                                 {currentMachine?.name}
                             </div>
                         </div>
-                        <div className="form-floating mb-3">
+                        <div className="form-floating mb-2">
                             <input
                                 type="text"
                                 name="score"
                                 id="score"
                                 value={score?.score || ''}
                                 onChange={handleInputChange}
-                                className="form-control"
+                                className="form-control form-control-sm"
                                 placeholder="Score"
                                 required
                             />
                             <label htmlFor="score">Score</label>
                         </div>
-                        <div className="mb-4">
-                            <label className="form-label text-muted text-uppercase fw-bold d-block mb-3" style={{ fontSize: '0.8rem' }}>
+                        <div className="mb-3">
+                            <label className="form-label text-muted fw-bold d-block mb-2" style={{ fontSize: '0.75rem' }}>
                                 Version Played
                             </label>
                             
-                            <div className="d-flex flex-column gap-3">
+                            {/* Reduced gap from gap-3 to gap-2 */}
+                            <div className="d-flex flex-column gap-2">
                                 {versions.map((versionObj) => {
                                     const isChecked = score.versionId === versionObj.id
                                     return (
-                                        <div key={versionObj.id} className="form-check">
+                                        <div key={versionObj.id} className="form-check" style={{ minHeight: '1.5rem' }}>
                                             <input
                                                 className="form-check-input border-info"
                                                 type="radio"
@@ -134,15 +141,16 @@ export const EditScoreForm = () => {
                                                 }}
                                                 checked={isChecked}
                                                 style={{ 
-                                                    transform: "scale(1.5)", 
-                                                    marginRight: "20px",
+                                                    transform: "scale(1.2)", // Reduced scale from 1.5
+                                                    marginRight: "10px", // Reduced margin from 20px
                                                     backgroundColor: isChecked ? "transparent" : "",
                                                     borderColor: "#0dcaf0" 
                                                 }}
                                             />
                                             <label 
-                                                className="form-check-label text-white fs-8" 
+                                                className="form-check-label text-white" 
                                                 htmlFor={`version-${versionObj.id}`}
+                                                style={{ fontSize: '0.8rem' }}
                                             >
                                                 {versionObj.name}
                                             </label>
