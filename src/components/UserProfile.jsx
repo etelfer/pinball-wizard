@@ -39,15 +39,17 @@ export const UserProfile = () => {
 
                 <div className="card-body d-flex flex-column">
                   <h5 className="card-title">{scoreObj.machine.name}</h5>
-                  <p className="card-text text-muted mb-1">
-                     Manufacturer: {scoreObj.machine.manufacturer}
-                  </p>
-                  <small className="text-secondary d-block mb-3">
-                     Year: {scoreObj.machine.year}
-                  </small>
-                  <p className="card-text text-muted mb-1">
-                     Version: {scoreObj.version.name}
-                  </p>
+                <div className="d-flex flex-column gap-1 mb-3">
+                    <p className="card-text text-muted mb-0">
+                        Version: {scoreObj.version.name}
+                    </p>
+                    <p className="card-text text-secondary mb-0">
+                        Manufacturer: {scoreObj.machine.manufacturer}
+                    </p>
+                    <p className="card-text text-muted mb-0">
+                        Year: {scoreObj.machine.year}
+                    </p>
+                </div>
 
                   <div className="mt-auto border-top pt-3 text-center w-100">
                     
