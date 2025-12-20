@@ -19,6 +19,11 @@
       "id": 4,
       "fullName": "Barb Telfer",
       "email": "barb@example.com"
+    },
+    {
+      "id": 5,
+      "fullName": "Bob Telfer",
+      "email": "bob@example.com"
     }
   ],
   "machines": [
@@ -91,6 +96,293 @@
       "manufacturer": "Bally",
       "year": 1995,
       "image": "https://classicplayfields.com/wp-content/uploads/2020/02/Theater-of-Magic-Glass.jpg"
+    },
+    {
+      "id": 11,
+      "name": "Lord of the Rings",
+      "manufacturer": "Stern",
+      "year": 2003,
+      "image": "https://www.datocms-assets.com/137938/1745198423-830-5280-00.jpg?fit=max&w=800&h=600"
+    },
+    {
+      "id": 12,
+      "name": "Star Trek: The Next Generation",
+      "manufacturer": "Williams",
+      "year": 1993,
+      "image": "https://classicplayfields.com/wp-content/uploads/2017/12/glas-stnextgen.jpg"
+    },
+    {
+      "id": 13,
+      "name": "White Water",
+      "manufacturer": "Williams",
+      "year": 1993,
+      "image": "https://classicplayfields.com/wp-content/uploads/2020/02/White-Water-BG.jpg"
+    },
+    {
+      "id": 14,
+      "name": "Scared Stiff",
+      "manufacturer": "Bally",
+      "year": 1996,
+      "image": "https://www.planetarypinball.com/mm5/Williams/games/stiff/backglas.jpg"
+    },
+    {
+      "id": 15,
+      "name": "Cirqus Voltaire",
+      "manufacturer": "Bally",
+      "year": 1997,
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRo6Zfn9Wm__GRWyvKvLB4-p-h0Z2y2d-rcg&s"
+    },
+    {
+      "id": 16,
+      "name": "Tales of the Arabian Nights",
+      "manufacturer": "Williams",
+      "year": 1996,
+      "image": "https://classicplayfields.com/wp-content/uploads/2019/04/ToTAN-Backglass.jpg"
+    },
+    {
+      "id": 17,
+      "name": "The Simpsons Pinball Party",
+      "manufacturer": "Stern",
+      "year": 2003,
+      "image": "https://www.datocms-assets.com/137938/1745198413-830-5277-00.jpg?fit=max&w=800&h=600"
+    },
+    {
+      "id": 18,
+      "name": "Spider-Man",
+      "manufacturer": "Stern",
+      "year": 2007,
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZiJ8XrdBKp9W4f7V-TmQKZXOhEf96spCyVw&s"
+    },
+    {
+      "id": 19,
+      "name": "Deadpool",
+      "manufacturer": "Stern",
+      "year": 2018,
+      "image": "https://mir-s3-cdn-cf.behance.net/project_modules/fs/319db175444659.5c4ce1426dc96.jpg"
+    },
+    {
+      "id": 20,
+      "name": "Iron Maiden: Legacy of the Beast",
+      "manufacturer": "Stern",
+      "year": 2018,
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHIP9SyFhfrXanT_-JZeNgKPXc9GLDvuD8-Q&s"
+    },
+    {
+      "id": 21,
+      "name": "Cactus Canyon",
+      "manufacturer": "Bally",
+      "year": 1998,
+      "image": "https://imgproxy.pinside.com/W1Azv-gMTiJ6MIFufqRErgVmm3VThBhq7XrBg3FFmVs/rs:fit:460:460/fn:pinside_archive_976_2a2656cc1032/enc/IlbmenCAPaa_yi1LiwrOfF-mpyvfEoUxAPCF7g229uwiyqKajqMqecdgw4I1ckLtRL86FrWhp-fkLwwGBHqJgCaMLEXO_8VYIxRVso2tZfIIcKdk6LLE4i5Tf3DaU2xv.jpg"
+    },
+    {
+      "id": 22,
+      "name": "Elvira and the Party Monsters",
+      "manufacturer": "Bally",
+      "year": 1989,
+      "image": "https://classicplayfields.com/wp-content/uploads/2019/11/eatpmmirrorglass.jpg"
+    },
+    {
+      "id": 23,
+      "name": "FunHouse",
+      "manufacturer": "Williams",
+      "year": 1990,
+      "image": "https://classicplayfields.com/wp-content/uploads/2018/08/FUNHOUSE-Backglass.jpg"
+    },
+    {
+      "id": 24,
+      "name": "Creature from the Black Lagoon",
+      "manufacturer": "Bally",
+      "year": 1992,
+      "image": "https://classicplayfields.com/wp-content/uploads/2019/04/CFTBL-Backglass.jpg"
+    },
+    {
+      "id": 25,
+      "name": "No Good Gofers",
+      "manufacturer": "Williams",
+      "year": 1997,
+      "image": "https://classicplayfields.com/wp-content/uploads/2022/08/NGG-Backglass.jpg"
+    },
+    {
+      "id": 26,
+      "name": "Revenge from Mars",
+      "manufacturer": "Bally",
+      "year": 1999,
+      "image": "https://i.ebayimg.com/images/g/FnIAAOSwncJlg5h7/s-l400.jpg"
+    },
+    {
+      "id": 27,
+      "name": "The Getaway: High Speed II",
+      "manufacturer": "Williams",
+      "year": 1992,
+      "image": "https://classicplayfields.com/wp-content/uploads/2017/11/GETAWAY-Backglass.jpg"
+    },
+    {
+      "id": 28,
+      "name": "World Cup Soccer",
+      "manufacturer": "Bally",
+      "year": 1994,
+      "image": "https://classicplayfields.com/wp-content/uploads/2019/10/wcs94glass.jpg"
+    },
+    {
+      "id": 29,
+      "name": "Bram Stoker's Dracula",
+      "manufacturer": "Williams",
+      "year": 1993,
+      "image": "https://classicplayfields.com/wp-content/uploads/2019/10/bsdglass.jpg"
+    },
+    {
+      "id": 30,
+      "name": "AC/DC",
+      "manufacturer": "Stern",
+      "year": 2012,
+      "image": "https://www.pinballnews.com/games/acdc/backglass1.jpg"
+    },
+    {
+      "id": 31,
+      "name": "Metallica",
+      "manufacturer": "Stern",
+      "year": 2013,
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgzAz5ewxMlBmjBe_AtRsQ5n7YY16c8i26UoWp9p6NeHE62nO83jQxRvdW4ZuXP8FFrVHlJznnSR_q8zwsAOsLBP_pPPI52FF_8LefuIUPOrlblHWYP_wtrgQxaSbAdzmNVpAF_M7g1pi-q/s1600/20131119_192125.jpg"
+    },
+    {
+      "id": 32,
+      "name": "The Walking Dead",
+      "manufacturer": "Stern",
+      "year": 2014,
+      "image": "https://www.vpforums.org/index.php?app=downloads&module=display&section=screenshot&record=72649&id=14546&full=1"
+    },
+    {
+      "id": 33,
+      "name": "Star Wars",
+      "manufacturer": "Stern",
+      "year": 2017,
+      "image": "https://www.pinsound.org/wp-content/uploads/2020/11/swp.jpg"
+    },
+    {
+      "id": 34,
+      "name": "Batman 66",
+      "manufacturer": "Stern",
+      "year": 2016,
+      "image": "https://www.datocms-assets.com/137938/1745198561-830-52i2-00.jpg?fit=max&w=800&h=600"
+    },
+    {
+      "id": 35,
+      "name": "TRON: Legacy",
+      "manufacturer": "Stern",
+      "year": 2011,
+      "image": "https://www.pinballnews.com/games/tron/backglass-1.jpg"
+    },
+    {
+      "id": 36,
+      "name": "Dialed In!",
+      "manufacturer": "Jersey Jack",
+      "year": 2017,
+      "image": "https://www.aaarpinball.com/DialedIn/IMG_2830.jpg"
+    },
+    {
+      "id": 37,
+      "name": "Capt. Fantastic",
+      "manufacturer": "Bally",
+      "year": 1976,
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_mr11zkDVqcQI6MeDJ6n0cBMyxfbR_4o7gA&s"
+    },
+    {
+      "id": 38,
+      "name": "Guns N' Roses",
+      "manufacturer": "Jersey Jack",
+      "year": 2020,
+      "image": "https://classicplayfields.com/wp-content/uploads/2019/04/Guns-N-Roses-Backglass.jpg"
+    },
+    {
+      "id": 39,
+      "name": "Pirates of the Caribbean",
+      "manufacturer": "Jersey Jack",
+      "year": 2018,
+      "image": "https://sternpinball.com/wp-content/uploads/2018/11/POTCBackglass_SM.jpg"
+    },
+    {
+      "id": 40,
+      "name": "The Champion Pub",
+      "manufacturer": "Bally",
+      "year": 1998,
+      "image": "https://www.datocms-assets.com/137938/1745158681-31-1357-50063.jpg?fit=max&w=800&h=600"
+    },
+    {
+      "id": 41,
+      "name": "Safe Cracker",
+      "manufacturer": "Bally",
+      "year": 1996,
+      "image": "https://img.opdb.org/d6d49679-c188-4b44-80df-2cedb2792d28-large.jpg"
+    },
+    {
+      "id": 42,
+      "name": "Congo",
+      "manufacturer": "Williams",
+      "year": 1995,
+      "image": "https://classicplayfields.com/wp-content/uploads/2019/04/Congo-Backglass.jpg"
+    },
+    {
+      "id": 43,
+      "name": "Johnny Mnemonic",
+      "manufacturer": "Williams",
+      "year": 1995,
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR5P-4_eXOfYPVKtaKa51Vx8YZInUFn2Fy_Lg&s"
+    },
+    {
+      "id": 44,
+      "name": "The Shadow",
+      "manufacturer": "Bally",
+      "year": 1994,
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEG8Vt_oq8cc9QgdlwBrGm3OM2tIeSX8rkTg&s"
+    },
+    {
+      "id": 45,
+      "name": "Judge Dredd",
+      "manufacturer": "Bally",
+      "year": 1993,
+      "image": "https://classicplayfields.com/wp-content/uploads/2021/02/dreddglassjpg.jpg"
+    },
+    {
+      "id": 46,
+      "name": "Demolition Man",
+      "manufacturer": "Williams",
+      "year": 1994,
+      "image": "https://classicplayfields.com/wp-content/uploads/2021/07/DemolitionMan-Backglass.jpg"
+    },
+    {
+      "id": 47,
+      "name": "Popeye Saves the Earth",
+      "manufacturer": "Bally",
+      "year": 1994,
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvABLDGxepM2spDImPkbxrgfje7YcCouWFeA&s"
+    },
+    {
+      "id": 48,
+      "name": "Who Dunnit",
+      "manufacturer": "Bally",
+      "year": 1995,
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRoX3ibZfRc3WNQwgQKvPmDBIdABrMIszP4gA&s"
+    },
+    {
+      "id": 49,
+      "name": "Star Trek",
+      "manufacturer": "Stern",
+      "year": 2013,
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQf_vP0BEj4lIR4OUnYXan6_iMM_6EEQVHtw&s"
+    },
+    {
+      "id": 50,
+      "name": "Stranger Things",
+      "manufacturer": "Stern",
+      "year": 2019,
+      "image": "https://img.opdb.org/dd165916-0430-4bf1-8efe-278aa8ece1f3-large.jpg"
+    },
+    {
+      "id": 51,
+      "name": "Pinbot",
+      "manufacturer": "Williams",
+      "year": 1986,
+      "image": "https://classicplayfields.com/wp-content/uploads/2018/08/glas-pbot.jpg"
     }
   ],
   "scores": [
@@ -104,35 +396,19 @@
     },
     {
       "userId": 1,
-      "machineId": 3,
-      "score": 425234,
+      "machineId": 4,
+      "score": 325235,
       "versionId": 1,
-      "datePlayed": "2025-12-10",
+      "datePlayed": "2025-12-20",
       "id": 5
     },
     {
       "userId": 1,
-      "machineId": 5,
-      "score": 425426,
+      "machineId": 7,
+      "score": 4363642,
       "versionId": 2,
-      "datePlayed": "2025-12-13",
+      "datePlayed": "2025-12-20",
       "id": 6
-    },
-    {
-      "userId": 1,
-      "machineId": 1,
-      "score": 123456,
-      "versionId": 1,
-      "datePlayed": "2025-12-13",
-      "id": 7
-    },
-    {
-      "userId": 1,
-      "machineId": 1,
-      "score": 135,
-      "versionId": 2,
-      "datePlayed": "2025-12-13",
-      "id": 8
     }
   ],
   "versions": [

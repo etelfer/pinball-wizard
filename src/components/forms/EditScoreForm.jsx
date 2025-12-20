@@ -16,7 +16,10 @@ export const EditScoreForm = () => {
 
     useEffect(() => {
         getAllMachines().then((machinesArray) => {
-            setMachines(machinesArray)
+            const sortedMachines = machinesArray.sort((a, b) => 
+                a.name.localeCompare(b.name)
+            )
+            setMachines(sortedMachines)
         })
     }, [])
 
@@ -85,16 +88,13 @@ export const EditScoreForm = () => {
     return (
         <main className="container-fluid vh-100 d-flex flex-column justify-content-center align-items-center">
             
-            {/* Main Heading outside the card - Reduced margin for compactness */}
             <div className="text-center mb-5">
                 <h1 className="h1 mb-1 fw-normal text-white">Flippin' Awesome!</h1>
             </div>
 
             <div className="card shadow-lg bg-secondary" style={{ width: "400px" }}>
-                {/* Reduced padding from p-5 to p-4 */}
                 <div className="card-body p-4">
                     
-                    {/* Subtitle inside the card - Reduced margin */}
                     <h2 className="h5 mb-3 text-center text-muted">Update Your High Score</h2>
 
                     <form>

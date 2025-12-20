@@ -4,6 +4,7 @@ import { getScoresByUserId, deleteScore } from "../services/ScoreService"
 
 export const UserProfile = () => {
   const [userScores, setUserScores] = useState([])
+  const [searchTerm, setSearchTerm] = useState("")
   const navigate = useNavigate()
 
   const localPinballUser = localStorage.getItem("pinball_wizard_player")
@@ -15,17 +16,33 @@ export const UserProfile = () => {
     })
   }, [pinballUserObject.id])
 
+      const filteredScores = userScores.filter((scoreObj) => {
+        return scoreObj.machine.name.toLowerCase().includes(searchTerm.toLowerCase())
+    })
+        .sort((a, b) => {
+        return a.machine.name.localeCompare(b.machine.name)
+    })
+  
+
   return (
-    <div className="container mt-5">
-      <div className="row mb-4">
+    <div className="container mt-3 mb-3">
+      <div className="row mb-2">
         <div className="col text-center">
           <h1 className="display-4 text-white">My High Scores</h1>
-          <p className="text-muted">Welcome back, {pinballUserObject.name}!</p>
+          <p className="text-muted mt-3">Welcome back, {pinballUserObject.name}!</p>
         </div>
       </div>
-
+      <div className="d-flex justify-content-end mb-3">
+        <input 
+          onChange={(e) => setSearchTerm(e.target.value)}
+          type="text"
+          placeholder="Find a Machine"
+          className="machine-search form-control border-secondary text-white bg-secondary bg-opacity-25"
+          style={{ width: "300px" }}
+/>
+</div>
       <div className="row">
-        {userScores.map((scoreObj) => {
+        {filteredScores.map((scoreObj) => {
           return (
             <div className="col-sm-6 col-lg-4 mb-4" key={scoreObj.id}>
               <div className="card h-100 shadow-sm bg-primary">

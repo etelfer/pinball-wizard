@@ -17,6 +17,7 @@ export const Register = () => {
 
     createUser(newUser).then((createdUser) => {
 
+      // eslint-disable-next-line no-prototype-builtins
       if (createdUser.hasOwnProperty("id")) {
         localStorage.setItem(
           "pinball_wizard_player",
